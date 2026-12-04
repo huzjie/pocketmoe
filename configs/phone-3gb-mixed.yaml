@@ -1,0 +1,21 @@
+# Same budget, 2-bit experts streamed from flash. The hot set stays 4-bit, so
+# quality only degrades on the experts you were going to page in anyway.
+# This is the configuration that actually reaches ~30 tok/s in the simulator.
+name: phone-3gb-mixed
+spec: minicpm5-15b-a2.5b
+quant: q4_k_m
+cold_quant: int2
+device: iphone18promax
+
+budget:
+  ctx: 8192
+  kv_bits: 8
+
+routing:
+  hit_rate: 0.73
+  prefetch_accuracy: 0.85
+  skew: 1.4
+
+decode:
+  draft_tokens: 5
+  draft_accept: 0.62

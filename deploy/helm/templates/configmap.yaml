@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-pocketmoe-config
+  labels:
+    {{- include "pocketmoe.labels" . | nindent 4 }}
+data:
+  runtime.yaml: |
+    name: {{ .Release.Name }}
+    quant: {{ .Values.config.quant }}
+    device: {{ .Values.config.device }}
+    budget:
+      ctx: {{ .Values.config.ctx }}
+      kv_bits: {{ .Values.config.kvBits }}
+    routing:
+      hit_rate: 0.85
+      skew: 1.8

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pocketmoe"
+version = "1.0.0"
+description = "On-device MoE feasibility planner, runtime and training lab - no GPU, no weights, no network"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "pocketmoe contributors" }]
+keywords = ["moe", "on-device", "llm", "quantization", "prefetch", "speculative-decoding"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+pocketmoe = "pocketmoe.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/huzjie/pocketmoe"
+Source = "https://github.com/huzjie/pocketmoe"
+
+[tool.setuptools.packages.find]
+include = ["pocketmoe*"]
+
+[tool.ruff]
+line-length = 96
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

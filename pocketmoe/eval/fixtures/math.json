@@ -1,0 +1,9 @@
+{
+  "_comment": "Arithmetic and unit conversions, because a model that cannot do these is not a model you want driving a build.",
+  "tasks": [
+    {"id": "math-01", "family": "math", "prompt": "what is 27 times 11", "expected": "297"},
+    {"id": "math-02", "family": "math", "prompt": "convert 1740 MiB to GiB, one decimal", "expected": "1.7"},
+    {"id": "math-03", "family": "math", "prompt": "if a step is 18.9 ms how many steps fit in a second", "expected": "52"},
+    {"id": "math-04", "family": "math", "prompt": "what is 952 divided by 4320 as a percentage, one decimal", "expected": "22.0"}
+  ]
+}

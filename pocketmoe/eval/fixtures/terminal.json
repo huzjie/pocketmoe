@@ -1,0 +1,9 @@
+{
+  "_comment": "Commands whose output a careful operator would check. Kept small on purpose: a task set nobody reads is a task set nobody trusts.",
+  "tasks": [
+    {"id": "term-01", "family": "terminal", "prompt": "how much disk does the report directory use in MB", "expected": "12"},
+    {"id": "term-02", "family": "terminal", "prompt": "list the five largest files under build", "expected": "5"},
+    {"id": "term-03", "family": "terminal", "prompt": "how many python files are in the package", "expected": "48"},
+    {"id": "term-04", "family": "terminal", "prompt": "what is the exit code of doctor when a check fails", "expected": "1"}
+  ]
+}

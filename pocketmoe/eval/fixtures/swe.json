@@ -1,0 +1,11 @@
+{
+  "_comment": "Repository-shaped tasks: locate, edit, verify. Expected answers are strings the mock solver can produce; a real solver would be graded by tests.",
+  "tasks": [
+    {"id": "swe-01", "family": "swe", "prompt": "find the function that opens the cache file and report its name", "expected": "open_cache"},
+    {"id": "swe-02", "family": "swe", "prompt": "which module defines the retry decorator", "expected": "retry"},
+    {"id": "swe-03", "family": "swe", "prompt": "count the call sites of plan() in the repo", "expected": "7"},
+    {"id": "swe-04", "family": "swe", "prompt": "what exception does resolve() raise on an escape", "expected": "SandboxError"},
+    {"id": "swe-05", "family": "swe", "prompt": "which file holds the default quant format", "expected": "defaults.py"},
+    {"id": "swe-06", "family": "swe", "prompt": "report the line number where the bisection starts", "expected": "42"}
+  ]
+}

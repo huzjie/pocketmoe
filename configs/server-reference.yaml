@@ -1,0 +1,14 @@
+# No RSS limit: this is the reference ceiling every other config is compared to.
+name: server-reference
+spec: minicpm5-15b-a2.5b
+quant: fp16
+device: server_h100
+
+budget:
+  ctx: 524288
+  kv_bits: 16
+
+routing:
+  hit_rate: 1.0
+  prefetch_accuracy: 1.0
+  skew: 1.8

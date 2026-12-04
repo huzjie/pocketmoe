@@ -1,0 +1,16 @@
+# 128K context on the same 3 GiB device: the KV cache, not the weights, is what
+# forces the expert pool down. `pocketmoe plan --table` shows the trade directly.
+name: phone-longctx
+spec: minicpm5-15b-a2.5b
+quant: q4_k_m
+cold_quant: int2
+device: iphone18promax
+
+budget:
+  ctx: 131072
+  kv_bits: 4
+
+routing:
+  hit_rate: 0.70
+  prefetch_accuracy: 0.85
+  skew: 1.4

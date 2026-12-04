@@ -1,0 +1,15 @@
+# A 4 GiB ARM board: flash bandwidth, not memory, is the binding constraint.
+name: edge-board
+spec: minicpm5-15b-a2.5b
+quant: q3_gud
+cold_quant: int2
+device: raspberry_pi_5
+
+budget:
+  ctx: 4096
+  kv_bits: 4
+
+routing:
+  hit_rate: 0.60
+  prefetch_accuracy: 0.75
+  skew: 1.3

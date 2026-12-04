@@ -1,0 +1,16 @@
+pocketmoe {{ .Chart.AppVersion }} is deployed as {{ .Release.Name }}.
+
+Check the accounting before you trust the endpoint:
+
+  kubectl run pocketmoe-doctor --rm -it --restart=Never \
+    --image={{ .Values.image.repository }}:{{ .Values.image.tag }} \
+    -- python -m pocketmoe doctor
+
+Then port-forward and ask it the only question that matters:
+
+  kubectl port-forward svc/{{ .Release.Name }}-pocketmoe 8080:{{ .Values.service.port }}
+  curl -s localhost:8080/v1/plan?ctx={{ .Values.config.ctx }} | python -m json.tool
+
+Current settings: preset={{ .Values.config.preset }}, ctx={{ .Values.config.ctx }},
+kv-bits={{ .Values.config.kvBits }}, quant={{ .Values.config.quant }},
+device={{ .Values.config.device }}.

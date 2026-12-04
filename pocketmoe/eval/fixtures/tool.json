@@ -1,0 +1,10 @@
+{
+  "_comment": "Tool-selection tasks: the answer is which tool, and with what argument.",
+  "tasks": [
+    {"id": "tool-01", "family": "tool", "prompt": "append a line to notes/todo.md", "expected": "fs_append"},
+    {"id": "tool-02", "family": "tool", "prompt": "count the lines in src/app.py", "expected": "fs_wc"},
+    {"id": "tool-03", "family": "tool", "prompt": "search for TODO across the tree", "expected": "fs_grep"},
+    {"id": "tool-04", "family": "tool", "prompt": "list the contents of the configs directory", "expected": "fs_list"},
+    {"id": "tool-05", "family": "tool", "prompt": "read the first kilobyte of README.md", "expected": "fs_read"}
+  ]
+}

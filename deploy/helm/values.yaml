@@ -1,0 +1,30 @@
+replicaCount: 1
+
+image:
+  repository: pocketmoe
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+config:
+  preset: phone_3gb
+  ctx: 8192
+  kvBits: 8
+  quant: q4_k_m
+  device: iphone18promax
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: "2"
+    memory: 1Gi
+
+podAnnotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "8080"
+  prometheus.io/path: /metrics

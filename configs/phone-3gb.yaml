@@ -1,0 +1,35 @@
+# The headline configuration: a 3 GiB RSS budget, which is what an iPhone-class
+# app gets before the OS starts complaining.
+name: phone-3gb-q4
+spec: minicpm5-15b-a2.5b
+quant: q4_k_m
+cold_quant: null
+device: iphone18promax
+
+budget:
+  ctx: 8192
+  kv_bits: 8
+  scratch_mb: 192
+  runtime_mb: 96
+  headroom_ratio: 0.06
+
+routing:
+  hit_rate: 0.85
+  prefetch_accuracy: 1.0
+  lookahead_layers: 1
+  skew: 1.8
+
+decode:
+  batch: 1
+  draft_tokens: 7
+  draft_accept: 0.72
+
+agent:
+  max_turns: 12
+  max_tool_calls: 24
+  sandbox_root: .
+  allow_shell: false
+
+server:
+  host: 127.0.0.1
+  port: 8080

@@ -1,0 +1,19 @@
+# A 16 GiB laptop: everything fits, so the interesting question becomes latency
+# rather than residency.
+name: laptop-16gb
+spec: minicpm5-15b-a2.5b
+quant: q4_k_m
+device: m4_air_16gb
+
+budget:
+  ctx: 32768
+  kv_bits: 8
+
+routing:
+  hit_rate: 0.95
+  prefetch_accuracy: 1.0
+  skew: 1.8
+
+server:
+  host: 127.0.0.1
+  port: 8080
